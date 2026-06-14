@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Community Board — Neighborhood Hub</title>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">🏘️ NEIGHBORHOOD HUB</div>
+    <button class="nav-btn aktif" id="nav-home" onclick="navigate('home')">🏠 Home</button>
+    <button class="nav-btn" id="nav-add" onclick="navigate('add')">➕ Add Activity</button>
+    <button class="nav-btn" id="nav-list" onclick="navigate('list')">
+      📋 Activities <span class="badge" id="activityBadge">0</span>
+    </button>
+    <div class="nav-spacer"></div>
+    <div class="nav-clock" id="navClock"></div>
+  </div>
+</nav>
+
+<header>
+  <span class="paku" style="top:10px;left:18px;"></span>
+  <span class="paku" style="top:10px;right:18px;"></span>
+  <h1>🏘️ SAHABAT WARGA</h1>
+  <p>Let's build our neighborhood together — post, sign up, and join community activities!</p>
+</header>
+
+<!-- Delete Confirmation Modal -->
+<div class="overlay" id="deleteOverlay">
+  <div class="modal-box">
+    <p>Are you sure you want to delete<br><strong id="modalTitle"></strong>?</p>
+    <div class="modal-btns">
+      <button class="btn btn-red" id="btnConfirmDelete">Yes, Delete</button>
+      <button class="btn btn-gray" id="btnCancelDelete">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- Add Activity Form -->
+  <section class="papan" id="section-add">
+    <h2>📌 Post a New Activity</h2>
+    <div class="form-grid">
+      <div>
+        <label>Activity Name</label>
+        <input type="text" id="title" placeholder="e.g. Clean the drainage ditch on Maple St">
+      </div>
+      <div>
+        <label>Date &amp; Time</label>
+        <input type="datetime-local" id="datetime">
+      </div>
+      <div>
+        <label>Location</label>
+        <input type="text" id="location" placeholder="e.g. Jasmine Lane">
+      </div>
+      <div>
+        <label>Volunteer Target (max 25)</label>
+        <input type="number" id="target" min="1" max="25" placeholder="e.g. 10">
+      </div>
+      <div class="full">
+        <label>Description</label>
+        <textarea id="description" placeholder="Bring your own tools, wear comfortable shoes, etc."></textarea>
+      </div>
+    </div>
+    <div class="pesan-err" id="formError"></div>
+    <button class="btn btn-green" id="btnAdd">+ Pin to Board</button>
+    <div class="db-status" id="dbStatus">⏳ Connecting to database…</div>
+  </section>
+
+  <!-- Activity List -->
+  <section class="papan" id="section-list" style="margin-top:24px;">
+    <h2>📋 Community Activities</h2>
+    <div id="activityList" class="grid-kartu"></div>
+  </section>
+
+</main>
+
+<footer>Data is saved automatically to the cloud database — community spirit, one click from home 🏡</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
